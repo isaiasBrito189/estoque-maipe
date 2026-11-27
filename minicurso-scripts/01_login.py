@@ -2,7 +2,7 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from time import sleep
 
-site = 'https://isaiasbrito189.github.io/estoque-maipe/'
+site = 'https://SEU-USUARIO.github.io/estoque-maipe/'
 
 
 # Abrir o navegador e o site

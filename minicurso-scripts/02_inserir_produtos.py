@@ -2,12 +2,14 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from time import sleep
 import pandas as pd
+from pathlib import Path
 
-site = 'https://isaiasbrito189.github.io/estoque-maipe/'
+site = 'https://SEU-USUARIO.github.io/estoque-maipe/'
+pasta = Path(__file__).parent  # pasta onde este script está
 
 
 # Lendo a planilha com os produtos
-planilha = pd.read_excel('planilhas/novos_produtos.xlsx', dtype=str).fillna('')
+planilha = pd.read_excel(pasta / 'planilhas' / 'novos_produtos.xlsx', dtype=str).fillna('')
 
 # Abrir o navegador e fazer login
 driver = webdriver.Chrome()

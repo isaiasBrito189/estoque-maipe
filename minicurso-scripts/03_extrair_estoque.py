@@ -2,8 +2,10 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from time import sleep
 import pandas as pd
+from pathlib import Path
 
-site = 'https://isaiasbrito189.github.io/estoque-maipe/'
+site = 'https://SEU-USUARIO.github.io/estoque-maipe/'
+pasta = Path(__file__).parent  # pasta onde este script está
 
 
 # Abrir o navegador e fazer login
@@ -42,7 +44,7 @@ while True:
 # Salvando tudo em uma planilha
 colunas = ['ID', 'Código', 'Produto', 'Categoria', 'Quantidade', 'Unidade', 'Preço', 'Fornecedor', 'Validade', 'Status']
 tabela = pd.DataFrame(produtos, columns=colunas)
-tabela.to_excel('estoque_extraido.xlsx', index=False)
+tabela.to_excel(pasta / 'estoque_extraido.xlsx', index=False)
 
 print(len(produtos), 'produtos salvos em estoque_extraido.xlsx')
 
