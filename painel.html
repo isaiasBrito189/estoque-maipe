@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel · PythonLab Estoque</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-pagina="painel">
+  <header class="topo">
+    <a class="marca" href="painel.html"><span class="logo">🐍</span> PythonLab <strong>Estoque</strong></a>
+    <nav>
+      <a href="painel.html" class="ativo">Painel</a>
+      <a href="cadastro.html" id="link-cadastro">Cadastrar produto</a>
+      <a href="estoque.html" id="link-estoque">Estoque</a>
+      <button type="button" id="btn-sair">Sair</button>
+      <span class="usuario-logado" id="usuario-logado"></span>
+    </nav>
+  </header>
+
+  <main class="conteudo">
+    <div class="cabecalho-pagina">
+      <h1>Painel</h1>
+      <p class="sub">Resumo do estoque e missões de automação do minicurso.</p>
+    </div>
+
+    <section class="indicadores">
+      <div class="indicador">
+        <div class="rotulo">Produtos cadastrados</div>
+        <div class="valor" id="ind-total">0</div>
+      </div>
+      <div class="indicador">
+        <div class="rotulo">Unidades em estoque</div>
+        <div class="valor" id="ind-unidades">0</div>
+      </div>
+      <div class="indicador">
+        <div class="rotulo">Valor total em estoque</div>
+        <div class="valor" id="ind-valor">R$ 0,00</div>
+      </div>
+      <div class="indicador alerta-baixo">
+        <div class="rotulo">Com estoque baixo (&lt; 10)</div>
+        <div class="valor" id="ind-baixo">0</div>
+      </div>
+    </section>
+
+    <section class="atalhos">
+      <a class="atalho" href="cadastro.html">
+        <div class="icone">📝</div>
+        <h3>Cadastrar produto</h3>
+        <p>Formulário para treinar <strong>inserção</strong> de dados com Selenium.</p>
+      </a>
+      <a class="atalho" href="estoque.html">
+        <div class="icone">📦</div>
+        <h3>Consultar estoque</h3>
+        <p>Tabela com busca e paginação para treinar <strong>extração</strong> de dados.</p>
+      </a>
+    </section>
+
+    <section class="cartao" style="margin-top:20px">
+      <h2>🎯 Missões de automação</h2>
+      <ol class="missoes">
+        <li><strong>Login automático:</strong> abra o site com Python, preencha usuário e senha e chegue a este painel.</li>
+        <li><strong>Inserção em massa:</strong> leia a planilha <code>novos_produtos.xlsx</code> e cadastre todos os produtos pelo formulário.</li>
+        <li><strong>Extração com paginação:</strong> percorra todas as páginas do Estoque e salve a tabela em Excel.</li>
+      </ol>
+    </section>
+
+    <section class="cartao">
+      <h2>Dados desta sessão</h2>
+      <p class="sub">Os produtos que você cadastra ficam salvos só neste navegador. Para começar do zero, restaure os dados.</p>
+      <p id="info-extras" class="sub"></p>
+      <button type="button" id="btn-restaurar" class="botao perigo">Restaurar dados originais</button>
+    </section>
+  </main>
+
+  <footer class="rodape">Minicurso de Automação com Python · MAIPE 2026</footer>
+  <script src="js/dados.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
